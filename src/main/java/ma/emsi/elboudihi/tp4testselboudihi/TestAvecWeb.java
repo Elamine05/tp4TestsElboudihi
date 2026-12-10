@@ -25,7 +25,8 @@ import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
 import dev.langchain4j.web.search.WebSearchEngine;
 import dev.langchain4j.web.search.tavily.TavilyWebSearchEngine;
-
+import dev.langchain4j.rag.query.router.LanguageModelQueryRouter;
+import java.util.Map;
 import java.util.List;
 import java.util.Scanner;
 
@@ -102,8 +103,25 @@ public class TestAvecWeb {
 
         // Routage vers les deux sources
 
+        // Routage initial du Test 5
+        // QueryRouter queryRouter =
+        //         new DefaultQueryRouter(pdfRetriever, webRetriever);
+
+        // Exercice bonus : routage intelligent
+
+        Map<ContentRetriever, String> retrievers = Map.of(
+                pdfRetriever,
+                "Support de cours sur l'intelligence artificielle, "
+                        + "les LLM, le fine-tuning et le RAG.",
+
+                webRetriever,
+                "Informations disponibles sur Internet, actualités, "
+                        + "événements récents et sujets non couverts "
+                        + "par le support de cours."
+        );
+
         QueryRouter queryRouter =
-                new DefaultQueryRouter(pdfRetriever, webRetriever);
+                new LanguageModelQueryRouter(model, retrievers);
 
         RetrievalAugmentor retrievalAugmentor =
                 DefaultRetrievalAugmentor.builder()
